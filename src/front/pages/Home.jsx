@@ -1,5 +1,5 @@
 import React, { useEffect } from "react"
-import rigoImageUrl from "../assets/img/rigo-baby.jpg";
+import logoImageUrl from "../assets/Logo_SL.jpeg";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 
 export const Home = () => {
@@ -30,22 +30,41 @@ export const Home = () => {
 
 	useEffect(() => {
 		loadMessage()
-	}, [])
+	}, []);
+
+	const backdropStyle = {
+		backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2)), url('https://media.istockphoto.com/id/1923992090/photo/modern-hairdressing-and-beauty-salon-interior-with-pink-chairs-mirrors-cash-register-and.jpg?s=1024x1024&w=is&k=20&c=ueVO6-SpctNPyfhsxFtx28SHlBQmWkhuKTkmcRF8sNE=')`,
+		backgroundSize: 'cover',
+		backgroundPosition: 'center',
+		minHeight: '90vh',
+		width: '100%',
+		margin: '0',
+		display: 'flex',
+		flexDirection: 'column',
+		alignItems: 'center',
+		justifyContent: 'center'
+	};
 
 	return (
-		<div className="text-center mt-5">
-			<h1 className="display-4">Hello Rigo!!</h1>
-			<p className="lead">
-				<img src={rigoImageUrl} className="img-fluid rounded-circle mb-3" alt="Rigo Baby" />
-			</p>
-			<div className="alert alert-info">
-				{store.message ? (
-					<span>{store.message}</span>
-				) : (
-					<span className="text-danger">
-						Loading message from the backend (make sure your python 🐍 backend is running)...
-					</span>
-				)}
+		<div style={backdropStyle} className="d-flex align-items-center justify-content-center min-vh-100 w-100 pt-5">
+			<div className="text-center mt-5">
+				<h1
+					className="mb-4 text-white"
+					style={{
+						fontFamily: "'Playfair Display', serif",
+						fontSize: "5rem",                        
+						fontWeight: "700",                       
+						fontStyle: "italic",                    
+						textShadow: "2px 2px 15px rgba(0,0,0,0.7)", 
+						letterSpacing: "2px"                    
+					}}
+				>
+					Sandra Lujan Style
+				</h1>
+				<p className="lead">
+					<img src={logoImageUrl} className="img-fluid rounded-circle mb-3" alt="Logo SL" />
+				</p>
+
 			</div>
 		</div>
 	);
